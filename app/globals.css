@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 桌面优先设计原则：默认样式针对桌面，移动端使用媒体查询适配 */
+
+:root {
+  /* 品牌色彩变量（待定义） */
+  --color-brand-primary: #000000;
+  --color-brand-secondary: #666666;
+  
+  /* 字体变量 */
+  --font-sans: var(--font-sans);
+  --font-mono: ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    /* 基础字体和排版优化 */
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  
+  body {
+    @apply bg-white text-gray-900;
+  }
+  
+  /* 确保可访问性：焦点可见 */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-600;
+  }
+}
+
+@layer utilities {
+  /* 容器最大宽度（桌面优先） */
+  .container {
+    @apply w-full mx-auto px-8;
+    max-width: 1280px; /* 桌面默认最大宽度 */
+  }
+  
+  /* 响应式容器（移动端适配） */
+  @media (max-width: 768px) {
+    .container {
+      @apply px-4;
+    }
+  }
+}
